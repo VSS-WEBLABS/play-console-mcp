@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.claude/settings.local.json
+
+# Credentials: never committed. Setup keeps the key in ~/.play-console/creds/, outside the repo;
+# a creds/ folder here is left over from earlier versions.
+creds/
+*service-account*.json
+
+# Selected Node binary and the live-rules cache (machine-specific)
+.runtime/
