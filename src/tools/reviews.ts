@@ -32,7 +32,7 @@ export function registerReviewTools(server: McpServer) {
     {
       title: "List recent reviews",
       description:
-        "Lists reviews that have text, from roughly the last week (an API limit; older reviews are only in Play Console). Returns a compact form with any existing reply.",
+        "Lists reviews that have text, from roughly the last week (an API limit; older reviews and ratings without text are in Play Console and Google's monthly review exports). Returns a compact form with any existing reply.",
       inputSchema: {
         packageName,
         maxResults: z.number().int().min(1).max(100).optional(),

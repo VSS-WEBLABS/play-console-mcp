@@ -134,15 +134,20 @@ play-console setup | update | uninstall        # install, upgrade libraries with
 
 ## What it cannot do
 
-Limits of the Play Developer API itself:
+**Google's APIs don't offer these**, so they're done in the Play Console UI:
 
-- create an app, or upload the very first AAB of a brand-new app (done once in the Play Console UI)
-- fill in the App content forms: privacy policy, content rating, data safety, ads, target audience, account deletion
-- set pricing and country availability of the app, or Play App Signing settings
+- create an app, or upload the very first AAB of a brand-new app
+- fill in the App content forms other than Data safety: privacy policy, app access, ads, content rating, target audience, account deletion
+- set paid-app pricing, country distribution or Play App Signing settings (per-track country availability can be read, not set)
 - manage email-list testers (Google Groups only) or Play Console users beyond what the users/grants API allows
-- read reviews older than about a week, or reviews without text
-- see financial reports, acquisition reports or installs (the Reporting API covers vitals, not sales)
 - run pre-launch report device tests
+
+**Data safety is the exception:** `applications.dataSafety` accepts the form's CSV. Export the CSV from Play Console, edit it, and send it with `play_api_request` (`POST applications/<package>/dataSafety`, body `{"safetyLabels": "<CSV contents>"}`).
+
+**Available from Google, but not built in yet:**
+
+- **Full review history.** The Reviews API returns only reviews with text from about the last week. Google's monthly review exports cover every review, including star ratings without text.
+- **Installs, ratings, subscriptions, user acquisition, estimated sales and earnings.** The Reporting API covers vitals only. These reports are Google's monthly exports in the developer account's Cloud Storage bucket (`pubsite_prod_rev_…`), which a service account can download with the bulk-reports permission, plus View financial data for sales and earnings. `play_api_request` can't reach them, because it only talks to the two Play API hosts. See the README roadmap.
 
 Permissions the service account needs in Play Console (Users and permissions), by feature:
 
